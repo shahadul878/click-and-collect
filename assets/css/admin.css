@@ -1,0 +1,492 @@
+/**
+ * Click & Collect Admin Styles
+ *
+ * @package ClickAndCollect
+ */
+
+/* Admin Dashboard Styles */
+.click-collect-admin {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+/* Branch CPT Admin Styles */
+.post-type-click_collect_branch .wp-list-table th.column-address,
+.post-type-click_collect_branch .wp-list-table th.column-phone,
+.post-type-click_collect_branch .wp-list-table th.column-status {
+    width: 15%;
+}
+
+.post-type-click_collect_branch .wp-list-table .column-status .status-active {
+    color: #46b450;
+    font-weight: 600;
+}
+
+.post-type-click_collect_branch .wp-list-table .column-status .status-inactive {
+    color: #dc3232;
+    font-weight: 600;
+}
+
+/* Branch Meta Boxes */
+#branch_details,
+#branch_location,
+#branch_working_hours {
+    margin-bottom: 20px;
+}
+
+.branch-meta-table {
+    width: 100%;
+}
+
+.branch-meta-table th {
+    width: 150px;
+    vertical-align: top;
+    padding-top: 8px;
+}
+
+.branch-meta-table td {
+    padding-bottom: 15px;
+}
+
+/* Working Hours Styling */
+.working-hours-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.working-hours-row label {
+    margin-right: 10px;
+    min-width: 80px;
+}
+
+.working-hours-row input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+.working-hours-row input[type="time"] {
+    margin: 0 5px;
+}
+
+/* Coordinates Auto-fill Button */
+#get_coordinates {
+    margin-left: 10px;
+    vertical-align: top;
+}
+
+/* Order Admin Styles */
+.pickup-info-admin {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 16px;
+    margin-top: 20px;
+}
+
+.pickup-info-admin h3 {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    color: #333;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 8px;
+}
+
+.pickup-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.pickup-detail-item {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.pickup-detail-item strong {
+    color: #333;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.pickup-detail-item a {
+    color: #0073aa;
+    text-decoration: none;
+}
+
+.pickup-detail-item a:hover {
+    text-decoration: underline;
+}
+
+/* Settings Page Styles */
+.click-collect-settings .form-table th {
+    width: 200px;
+}
+
+.click-collect-settings .form-table td {
+    padding: 15px 10px;
+}
+
+.click-collect-settings .description {
+    font-style: italic;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Dashboard Widget */
+.click-collect-widget {
+    text-align: center;
+}
+
+.click-collect-widget .widget-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.click-collect-widget .stat-item {
+    text-align: center;
+}
+
+.click-collect-widget .stat-number {
+    display: block;
+    font-size: 24px;
+    font-weight: 600;
+    color: #0073aa;
+    margin-bottom: 5px;
+}
+
+.click-collect-widget .stat-label {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Admin Notices */
+.click-collect-notice {
+    border-left: 4px solid #0073aa;
+    background: #fff;
+    box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
+    margin: 5px 15px 2px;
+    padding: 12px;
+}
+
+.click-collect-notice.notice-success {
+    border-left-color: #46b450;
+}
+
+.click-collect-notice.notice-warning {
+    border-left-color: #ffb900;
+}
+
+.click-collect-notice.notice-error {
+    border-left-color: #dc3232;
+}
+
+/* Branch List Enhancements */
+.post-type-click_collect_branch .wp-list-table .row-actions {
+    visibility: visible;
+}
+
+.post-type-click_collect_branch .wp-list-table .row-actions .editinline {
+    display: none;
+}
+
+/* Quick Edit Styles */
+.inline-edit-row fieldset .inline-edit-col label {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.inline-edit-row fieldset .inline-edit-col input[type="text"],
+.inline-edit-row fieldset .inline-edit-col input[type="email"],
+.inline-edit-row fieldset .inline-edit-col input[type="tel"],
+.inline-edit-row fieldset .inline-edit-col input[type="number"] {
+    width: 100%;
+    max-width: 300px;
+}
+
+/* Media Library Integration */
+.click-collect-media-frame .media-frame-content {
+    background: #fff;
+}
+
+.click-collect-media-frame .attachment-details {
+    background: #f9f9f9;
+}
+
+/* Responsive Admin Styles */
+@media screen and (max-width: 782px) {
+    .pickup-details-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .click-collect-widget .widget-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .working-hours-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .working-hours-row label {
+        min-width: auto;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .pickup-info-admin {
+        border: 1px solid #000;
+        background: #fff;
+    }
+    
+    .pickup-info-admin a {
+        color: #000;
+        text-decoration: underline;
+    }
+}
+
+/* Loading States */
+.click-collect-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+}
+
+.click-collect-loading .spinner {
+    float: none;
+    margin: 0;
+}
+
+/* Form Enhancements */
+.click-collect-form-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.click-collect-form-row label {
+    min-width: 120px;
+    margin-bottom: 0;
+}
+
+.click-collect-form-row input,
+.click-collect-form-row select {
+    flex: 1;
+    max-width: 200px;
+}
+
+/* Status Indicators */
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.status-indicator.active {
+    background: #46b450;
+}
+
+.status-indicator.inactive {
+    background: #dc3232;
+}
+
+.status-indicator.pending {
+    background: #ffb900;
+}
+
+/* Tooltips */
+.click-collect-tooltip {
+    position: relative;
+    cursor: help;
+}
+
+.click-collect-tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 1000;
+}
+
+.click-collect-tooltip:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Data Tables */
+.click-collect-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.click-collect-data-table th,
+.click-collect-data-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.click-collect-data-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+}
+
+.click-collect-data-table tr:hover {
+    background: #f8f9fa;
+}
+
+/* Progress Bars */
+.click-collect-progress {
+    width: 100%;
+    height: 20px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 5px 0;
+}
+
+.click-collect-progress-bar {
+    height: 100%;
+    background: #0073aa;
+    transition: width 0.3s ease;
+    border-radius: 10px;
+}
+
+.click-collect-progress-bar.success {
+    background: #46b450;
+}
+
+.click-collect-progress-bar.warning {
+    background: #ffb900;
+}
+
+.click-collect-progress-bar.error {
+    background: #dc3232;
+}
+
+/* Modal Styles for Admin */
+.click-collect-admin-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.click-collect-admin-modal-content {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.click-collect-admin-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.click-collect-admin-modal-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #666;
+}
+
+.click-collect-admin-modal-close:hover {
+    color: #000;
+}
+
+/* Action Buttons */
+.click-collect-action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: flex-end;
+}
+
+.click-collect-action-buttons .button {
+    margin-left: 0;
+}
+
+/* Branch Performance Cards */
+.branch-performance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.branch-performance-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.branch-performance-card h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 16px;
+}
+
+.branch-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 15px;
+}
+
+.branch-metric {
+    text-align: center;
+}
+
+.branch-metric-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 600;
+    color: #0073aa;
+    margin-bottom: 5px;
+}
+
+.branch-metric-label {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

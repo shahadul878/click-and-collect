@@ -1,0 +1,318 @@
+/**
+ * Click & Collect Admin Pickup Edit Styles
+ */
+
+/* Pickup Info Admin Container */
+.pickup-info-admin {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.pickup-info-admin h3 {
+    margin: 0 0 15px 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Edit Link */
+.edit-pickup-details {
+    float: right;
+}
+
+.edit-pickup-link,
+.cancel-edit-link {
+    color: #0073aa;
+    text-decoration: none;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid #0073aa;
+    border-radius: 3px;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.edit-pickup-link:hover,
+.cancel-edit-link:hover {
+    background: #0073aa;
+    color: #fff;
+    text-decoration: none;
+}
+
+.cancel-edit-link {
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.cancel-edit-link:hover {
+    background: #dc3545;
+    color: #fff;
+}
+
+/* Display Mode */
+.pickup-details-display {
+    display: block;
+}
+
+.pickup-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.pickup-detail-item {
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    min-height: 60px;
+}
+
+.pickup-detail-item strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #495057;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.pickup-detail-item a {
+    color: #0073aa;
+    text-decoration: none;
+}
+
+.pickup-detail-item a:hover {
+    text-decoration: underline;
+}
+
+/* Edit Mode */
+.pickup-details-edit {
+    display: none;
+}
+
+.pickup-edit-form {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+.pickup-edit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.pickup-edit-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.pickup-edit-item label {
+    margin-bottom: 5px;
+    color: #495057;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pickup-edit-item input,
+.pickup-edit-item textarea {
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.pickup-edit-item input:focus,
+.pickup-edit-item textarea:focus {
+    border-color: #0073aa;
+    outline: 0;
+    box-shadow: 0 0 0 2px rgba(0, 115, 170, 0.25);
+}
+
+.pickup-edit-item textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Full-width items for better layout */
+.pickup-edit-item:has(textarea[name="pickup_branch_address"]),
+.pickup-edit-item:has(textarea[name="pickup_customer_notes"]),
+.pickup-edit-item:has(textarea[name="pickup_admin_notes"]) {
+    grid-column: 1 / -1;
+}
+
+/* Edit Actions */
+.pickup-edit-actions {
+    display: flex;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #dee2e6;
+}
+
+.pickup-edit-actions .button {
+    padding: 8px 16px;
+    font-size: 13px;
+    line-height: 1.4;
+    border-radius: 3px;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid;
+    transition: all 0.2s ease;
+}
+
+.pickup-edit-actions .button-primary {
+    background: #0073aa;
+    border-color: #0073aa;
+    color: #fff;
+}
+
+.pickup-edit-actions .button-primary:hover {
+    background: #005a87;
+    border-color: #005a87;
+    color: #fff;
+}
+
+.pickup-edit-actions .button-primary:disabled {
+    background: #6c757d;
+    border-color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.pickup-edit-actions .button:not(.button-primary) {
+    background: #fff;
+    border-color: #6c757d;
+    color: #6c757d;
+}
+
+.pickup-edit-actions .button:not(.button-primary):hover {
+    background: #6c757d;
+    border-color: #6c757d;
+    color: #fff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .pickup-details-grid,
+    .pickup-edit-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .pickup-info-admin {
+        padding: 15px;
+        margin: 15px 0;
+    }
+    
+    .pickup-edit-form {
+        padding: 15px;
+    }
+    
+    .pickup-edit-actions {
+        flex-direction: column;
+    }
+    
+    .pickup-edit-actions .button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Loading State */
+.pickup-edit-form.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.pickup-edit-form.loading .button {
+    cursor: not-allowed;
+}
+
+/* Success/Error States */
+.pickup-edit-item.success input,
+.pickup-edit-item.success textarea {
+    border-color: #28a745;
+}
+
+.pickup-edit-item.error input,
+.pickup-edit-item.error textarea {
+    border-color: #dc3545;
+}
+
+/* Notice Styling */
+.notice {
+    margin: 15px 0;
+    padding: 12px;
+    border-left: 4px solid;
+    background: #fff;
+    box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.notice.notice-success {
+    border-left-color: #46b450;
+    color: #155724;
+    background-color: #d4edda;
+}
+
+.notice.notice-error {
+    border-left-color: #dc3232;
+    color: #721c24;
+    background-color: #f8d7da;
+}
+
+.notice p {
+    margin: 0;
+    padding: 0;
+}
+
+/* Dashicons */
+.dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    vertical-align: middle;
+}
+
+/* Additional styling for better integration with WooCommerce admin */
+.pickup-info-admin {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.pickup-info-admin h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1d2327;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Ensure proper spacing in admin order page */
+.postbox .inside .pickup-info-admin {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+}
+
+.postbox .inside .pickup-info-admin h3 {
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+}

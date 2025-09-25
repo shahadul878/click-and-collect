@@ -1,0 +1,1238 @@
+/**
+ * Click & Collect Frontend Styles
+ *
+ * @package ClickAndCollect
+ */
+
+/* Modal Styles */
+.click-collect-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.click-collect-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(2px);
+}
+
+.click-collect-modal-content {
+    position: relative;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.click-collect-modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8f9fa;
+}
+
+.click-collect-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.click-collect-modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    color: #000;
+    font-size: 24px;
+    transition: background-color 0.2s ease;
+}
+
+
+
+.click-collect-modal-close .dashicons {
+    font-size: 16px;
+    color: #666;
+}
+
+.click-collect-modal-body {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.click-collect-modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #e0e0e0;
+    background: #f8f9fa;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+/* Step Styles */
+.click-collect-step {
+    min-height: 300px;
+}
+
+.click-collect-step[data-step="1"] {
+    display: block;
+}
+
+.click-collect-step[data-step="2"],
+.click-collect-step[data-step="3"],
+.click-collect-step[data-step="4"] {
+    display: none;
+}
+
+/* Location Input Styles */
+.click-collect-location-input {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.click-collect-location-input label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 500;
+    color: #333;
+}
+
+.location-input-group {
+    display: flex;
+    gap: 8px;
+    max-width: 300px;
+    margin: 0 auto 20px;
+}
+
+.location-input-group input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.2s ease;
+}
+
+.location-input-group input:focus {
+    outline: none;
+    border-color: #0073aa;
+    box-shadow: 0 0 0 3px rgba(0, 115, 170, 0.1);
+}
+
+.location-input-group .button {
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.location-divider {
+    margin: 20px 0;
+    position: relative;
+    text-align: center;
+}
+
+.location-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e0e0e0;
+}
+
+.location-divider span {
+    background: #fff;
+    padding: 0 16px;
+    color: #666;
+    font-size: 14px;
+}
+
+#get-location-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    margin: 0 auto;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.location-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: #666;
+}
+
+/* Branch List Styles */
+.branches-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.branches-header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.branches-list {
+    display: grid;
+    gap: 12px;
+}
+
+.branch-item {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #fff;
+}
+
+.branch-item:hover {
+    border-color: #0073aa;
+    box-shadow: 0 4px 12px rgba(0, 115, 170, 0.1);
+}
+
+.branch-item.selected {
+    border-color: #0073aa;
+    background: #f0f8ff;
+}
+
+.branch-name {
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.branch-address {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.branch-phone {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.branch-distance {
+    color: #0073aa;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Time Slot Styles */
+.timeslots-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.timeslots-header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.selected-branch-info {
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+}
+
+.selected-branch-info .branch-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.selected-branch-info .branch-details {
+    font-size: 14px;
+    color: #666;
+}
+
+.date-selector {
+    margin-bottom: 16px;
+}
+
+.date-selector label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.date-selector input {
+    padding: 10px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 100%;
+    max-width: 200px;
+}
+
+.timeslots-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
+}
+
+.timeslot-item {
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #fff;
+    font-size: 14px;
+}
+
+.timeslot-item:hover {
+    border-color: #0073aa;
+}
+
+.timeslot-item.selected {
+    border-color: #0073aa;
+    background: #f0f8ff;
+}
+
+.timeslot-item.unavailable {
+    background: #f8f9fa;
+    color: #999;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.timeslot-time {
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.timeslot-status {
+    font-size: 12px;
+    color: #666;
+}
+
+.timeslot-item.available .timeslot-status {
+    color: #28a745;
+}
+
+.timeslot-item.unavailable .timeslot-status {
+    color: #dc3545;
+}
+
+/* Confirmation Styles */
+.confirmation-header {
+    margin-bottom: 16px;
+}
+
+.confirmation-header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.confirmation-details {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.confirmation-detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.confirmation-detail-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.confirmation-detail-label {
+    font-weight: 500;
+    color: #333;
+    min-width: 80px;
+}
+
+.confirmation-detail-value {
+    color: #666;
+    text-align: right;
+    flex: 1;
+}
+
+/* Error Styles */
+.click-collect-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* Pickup Info Display */
+#pickup-info-display {
+    margin-top: 16px;
+}
+
+.pickup-info-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.pickup-info-header {
+    background: #f8f9fa;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pickup-info-header h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.pickup-info-content {
+    padding: 16px;
+}
+
+.pickup-info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.pickup-info-row:last-child {
+    margin-bottom: 0;
+}
+
+.pickup-info-label {
+    font-weight: 500;
+    color: #333;
+    min-width: 80px;
+}
+
+.pickup-info-value {
+    color: #666;
+    text-align: right;
+    flex: 1;
+}
+
+/* Button Styles */
+.button.primary {
+    background: #0073aa;
+    border-color: #0073aa;
+    color: #fff;
+}
+
+.button.primary:hover {
+    background: #005a87;
+    border-color: #005a87;
+}
+
+.button.secondary {
+    background: #f1f1f1;
+    border-color: #ccc;
+    color: #333;
+}
+
+.button.secondary:hover {
+    background: #e1e1e1;
+    border-color: #999;
+}
+
+.button.small {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .click-collect-modal-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+    
+    .click-collect-modal-header,
+    .click-collect-modal-body,
+    .click-collect-modal-footer {
+        padding: 16px;
+    }
+    
+    .location-input-group {
+        flex-direction: column;
+        max-width: none;
+    }
+    
+    .location-input-group input,
+    .location-input-group .button {
+        width: 100%;
+    }
+    
+    .timeslots-list {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+    
+    .modal-buttons {
+        flex-direction: column;
+    }
+    
+    .modal-buttons .button {
+        width: 100%;
+    }
+    
+    .branches-header,
+    .timeslots-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .confirmation-detail-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    
+    .confirmation-detail-value {
+        text-align: left;
+    }
+    
+    .pickup-info-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .pickup-info-value {
+        text-align: left;
+    }
+}
+
+/* Animation Styles */
+.click-collect-modal {
+    animation: fadeIn 0.3s ease;
+}
+
+.click-collect-modal-content {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading States */
+.click-collect-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #666;
+}
+
+.spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #0073aa;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Accessibility */
+.click-collect-modal:focus {
+    outline: none;
+}
+
+.click-collect-modal-content:focus {
+    outline: 2px solid #0073aa;
+    outline-offset: 2px;
+}
+
+
+
+/* Block Checkout Styles */
+.wc-block-components-payment-method-cash-on-collection {
+    border: 1px solid #d3ced2;
+    border-radius: 5px;
+    margin-bottom: 1em;
+    background: #f8f9fa;
+}
+
+/* Pickup Selection Styles */
+.click-collect-pickup-selection {
+    margin-top: 15px;
+}
+
+.click-collect-pickup-selection h4 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.pickup-branch-selection,
+.pickup-timeslot-selection {
+    margin-bottom: 15px;
+}
+
+.pickup-branch-selection label,
+.pickup-timeslot-selection label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.pickup-branch-selection select,
+.pickup-timeslot-selection input[type="date"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.pickup-timeslots {
+    margin-top: 10px;
+}
+
+.timeslot-options {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.timeslot-option {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.timeslot-option:hover {
+    background-color: #f5f5f5;
+}
+
+.timeslot-option input[type="radio"] {
+    margin-right: 10px;
+}
+
+.timeslot-option span {
+    font-size: 14px;
+}
+
+.click-collect-no-branches,
+.no-timeslots,
+.error {
+    color: #e2401c;
+    font-style: italic;
+    padding: 10px;
+    background: #fdf2f2;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+}
+
+/* Pickup Modal Styles */
+.pickup-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+}
+
+.pickup-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.pickup-modal-content {
+    position: relative;
+    background: #fff;
+    margin: 5% auto;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.pickup-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.pickup-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.pickup-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pickup-modal-close:hover {
+    color: #000;
+}
+
+.pickup-modal-body {
+    padding: 20px;
+}
+
+.pickup-step {
+    min-height: 300px;
+}
+
+.pickup-step h4 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Location Search */
+.location-search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.location-search input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.location-search button {
+    padding: 10px 20px;
+}
+
+/* Branch Selection */
+.branches-header,
+.timeslots-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.branch-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+}
+
+.branch-option:hover {
+    border-color: #0073aa;
+    background: #f8f9fa;
+}
+
+.branch-info h5 {
+    margin: 0 0 5px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.branch-info p {
+    margin: 2px 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.branch-distance {
+    color: #0073aa !important;
+    font-weight: 500;
+}
+
+.select-branch-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+}
+
+/* Date and Time Selection */
+.date-selector {
+    margin-bottom: 15px;
+}
+
+.date-selector label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.date-selector input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.timeslot-options {
+    display: grid;
+    gap: 10px;
+}
+
+.timeslot-option {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.timeslot-option:hover {
+    background-color: #f5f5f5;
+    border-color: #0073aa;
+}
+
+.timeslot-option input[type="radio"] {
+    margin-right: 10px;
+}
+
+.timeslot-option span {
+    font-size: 14px;
+}
+
+/* Confirmation */
+.confirmation-details {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.confirmation-item {
+    margin-bottom: 8px;
+}
+
+.confirmation-item:last-child {
+    margin-bottom: 0;
+}
+
+.confirmation-item strong {
+    color: #333;
+}
+
+/* Modal Actions */
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+/* Selected Pickup Info */
+.pickup-point-selector {
+    margin-bottom: 15px;
+}
+
+.pickup-selection-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.selected-pickup-info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.pickup-info-content {
+    margin-bottom: 10px;
+}
+
+.pickup-summary {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Loading and Error States */
+.loading {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+}
+
+.location-error,
+.branches-error,
+.timeslots-error {
+    color: #e2401c;
+    font-size: 12px;
+    padding: 8px 12px;
+    background: #fdf2f2;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .pickup-modal-content {
+        width: 95%;
+        margin: 10% auto;
+        max-height: 85vh;
+    }
+    
+    .location-search {
+        flex-direction: column;
+    }
+    
+    .branch-option {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .select-branch-btn {
+        width: 100%;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+}
+
+.wc-block-components-payment-method-cash-on-collection__content {
+    padding: 1em;
+}
+
+.wc-block-components-payment-method-cash-on-collection__content p {
+    margin: 0 0 1em 0;
+    color: #666;
+    line-height: 1.5;
+}
+
+.wc-block-components-payment-method-cash-on-collection__content p:last-child {
+    margin-bottom: 0;
+}
+
+.wc-block-components-payment-method-cash-on-collection__instructions {
+    margin-top: 1em;
+    padding-top: 1em;
+    border-top: 1px solid #e0e0e0;
+}
+
+.wc-block-components-payment-method-cash-on-collection__instructions p {
+    margin: 0 0 0.5em 0;
+    font-weight: 600;
+    color: #333;
+}
+
+.wc-block-components-payment-method-cash-on-collection__instructions ul {
+    margin: 0.5em 0 0 0;
+    padding-left: 1.5em;
+    color: #666;
+}
+
+.wc-block-components-payment-method-cash-on-collection__instructions li {
+    margin-bottom: 0.25em;
+}
+
+/* Selected Payment Method Styles */
+.woocommerce-checkout #payment .payment_method_click_collect_cash_on_collect.selected {
+    border-color: #0073aa;
+    background: #f0f8ff;
+}
+
+.woocommerce-checkout #payment .payment_method_click_collect_cash_on_collect.selected label {
+    color: #0073aa;
+}
+
+/* Hover Effects */
+.woocommerce-checkout #payment .payment_method_click_collect_cash_on_collect:hover {
+    border-color: #0073aa;
+}
+
+/* Shipping Method Disable Control */
+.disabled-shipping-method {
+    opacity: 0.4 !important;
+    pointer-events: none !important;
+    position: relative;
+    background: #f9f9f9 !important;
+    border: 1px solid #ddd !important;
+    border-radius: 4px;
+    margin: 5px 0;
+}
+
+.disabled-shipping-method::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.7);
+    z-index: 10;
+    border-radius: 4px;
+}
+
+.disabled-shipping-method::after {
+    content: 'DISABLED';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #dc3545;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    z-index: 11;
+    text-transform: uppercase;
+}
+
+.disabled-shipping-method label {
+    cursor: not-allowed !important;
+    color: #999 !important;
+}
+
+.disabled-shipping-method input[type="radio"] {
+    cursor: not-allowed !important;
+}
+
+.disabled-shipping-method .shipping-method-description {
+    color: #999 !important;
+}
+
+/* Active shipping method styling */
+.shipping-method:not(.disabled-shipping-method) {
+    background: #fff !important;
+    border: 1px solid #007cba !important;
+    border-radius: 4px;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+}
+
+.shipping-method:not(.disabled-shipping-method):hover {
+    border-color: #005a87 !important;
+    box-shadow: 0 2px 4px rgba(0, 124, 186, 0.1);
+}
+
+/* Click & Collect shipping method when active */
+body.cash-on-collection-selected .shipping-method:not(.disabled-shipping-method) {
+    background: #f0f8ff !important;
+    border-color: #007cba !important;
+}
+
+/* Visual feedback for enabled/disabled states */
+.woocommerce-checkout .shipping-method {
+    transition: all 0.3s ease;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+
+/* Hide shipping section when cash on collection is selected */
+body.cash-on-collection-selected .woocommerce-shipping-fields,
+body.cash-on-collection-selected #ship-to-different-address,
+body.cash-on-collection-selected .shipping_address {
+    display: none !important;
+}
+
+/* Hide shipping methods section when cash on collection is selected */
+body.cash-on-collection-selected .woocommerce-shipping-methods,
+body.cash-on-collection-selected .woocommerce-shipping-totals,
+body.cash-on-collection-selected .shipping,
+body.cash-on-collection-selected #shipping_method,
+body.cash-on-collection-selected .woocommerce-shipping,
+body.cash-on-collection-selected .woocommerce-checkout-review-order-table .woocommerce-shipping,
+body.cash-on-collection-selected .woocommerce-checkout-review-order-table tr.shipping,
+body.cash-on-collection-selected .shop_table .shipping,
+body.cash-on-collection-selected .woocommerce-table--order-details .shipping,
+body.cash-on-collection-selected .order-details .shipping {
+    display: none !important;
+}
+
+/* Hide the entire shipping row in order totals */
+body.cash-on-collection-selected .woocommerce-checkout-review-order-table tr:has(.woocommerce-shipping) {
+    display: none !important;
+}
+
+/* Alternative selector for shipping row */
+body.cash-on-collection-selected .woocommerce-checkout-review-order-table tr td:contains("Shipping") {
+    display: none !important;
+}
+
+body.cash-on-collection-selected .woocommerce-checkout-review-order-table tr th:contains("Shipping") {
+    display: none !important;
+}
+
+/* Click & Collect Button Styles */
+.click-collect-button {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #F8BF58;
+    color: #fff;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    transition: all 0.2s ease;
+    margin: 0 5px 5px 0;
+}
+
+.click-collect-button:hover {
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+}
+
+.click-collect-button:focus {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+}
+
+.click-collect-primary {
+    background: #F8BF58
+}
+
+.click-collect-primary:hover {
+    background: #000;
+}
+
+.click-collect-secondary {
+    background: #6c757d;
+}
+
+.click-collect-secondary:hover {
+    background: #545b62;
+}
+
+.click-collect-small {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.click-collect-maps-button {
+    background: #F8BF58;
+}
+
+.click-collect-maps-button:hover {
+    background: #000;
+}
+
+.click-collect-directions-button {
+    background: #253534;
+}
+
+.click-collect-directions-button:hover {
+    background: #000;
+}
+
+.click-collect-icon {
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+/* Print Styles */
+@media print {
+    .click-collect-modal {
+        display: none !important;
+    }
+}

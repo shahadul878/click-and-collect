@@ -10,23 +10,34 @@
          * Initialize admin pickup editing
          */
         init: function() {
-            console.log('ClickCollectAdminEdit: Initializing...');
             this.bindEvents();
-            console.log('ClickCollectAdminEdit: Events bound');
         },
         
         /**
          * Bind event handlers
          */
         bindEvents: function() {
+            console.log('ClickCollectAdminEdit: Binding events...');
+            console.log('ClickCollectAdminEdit: Form count:', $('.pickup-edit-form').length);
+            
             // Edit button click
             $(document).on('click', '.edit-pickup-link', this.handleEditClick);
             
             // Cancel button click
             $(document).on('click', '.cancel-edit', this.handleCancelClick);
             
-            // Form submission
-            $(document).on('submit', '.pickup-edit-form', this.handleFormSubmit);
+            // Form submission - bind directly to the document with proper context
+            $(document).on('submit', 'form.pickup-edit-form', function(e) {
+                console.log('Form submission intercepted!');
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                
+                var $form = $(this);
+                ClickCollectAdminEdit.handleFormSubmitWrapper($form, e);
+                return false;
+            });
+            
+            console.log('ClickCollectAdminEdit: Events bound successfully');
         },
         
         /**
@@ -34,15 +45,10 @@
          */
         handleEditClick: function(e) {
             e.preventDefault();
-            console.log('ClickCollectAdminEdit: Edit button clicked');
             
             var $container = $(this).closest('.pickup-info-admin');
             var $display = $container.find('.pickup-details-display');
             var $edit = $container.find('.pickup-details-edit');
-            
-            console.log('ClickCollectAdminEdit: Container found:', $container.length);
-            console.log('ClickCollectAdminEdit: Display found:', $display.length);
-            console.log('ClickCollectAdminEdit: Edit found:', $edit.length);
             
             // Hide display, show edit
             $display.hide();
@@ -74,14 +80,22 @@
         },
         
         /**
+         * Wrapper for form submission
+         */
+        handleFormSubmitWrapper: function($form, e) {
+            this.handleFormSubmit($form, e);
+        },
+        
+        /**
          * Handle form submission
          */
-        handleFormSubmit: function(e) {
-            e.preventDefault();
-            
-            var $form = $(this);
+        handleFormSubmit: function($form, e) {
+            console.log('Form submit triggered');
             var $submitBtn = $form.find('button[type="submit"]');
             var originalText = $submitBtn.text();
+            
+            console.log('Form element:', $form);
+            console.log('Order ID:', $form.data('order-id'));
             
             // Disable submit button and show loading
             $submitBtn.prop('disabled', true).text(clickCollectAdmin.messages.saving);
@@ -100,6 +114,8 @@
                 }
             });
             
+            console.log('Form data to send:', formData);
+            
             // Send AJAX request
             $.ajax({
                 url: clickCollectAdmin.ajaxUrl,
@@ -107,6 +123,7 @@
                 data: formData,
                 dataType: 'json',
                 success: function(response) {
+                    console.log('AJAX response:', response);
                     if (response.success) {
                         ClickCollectAdminEdit.handleSaveSuccess($form, response.data);
                     } else {
@@ -114,6 +131,8 @@
                     }
                 },
                 error: function(xhr, status, error) {
+                    console.error('AJAX error:', status, error);
+                    console.error('XHR:', xhr);
                     ClickCollectAdminEdit.handleSaveError($form, clickCollectAdmin.messages.error);
                 },
                 complete: function() {
@@ -234,8 +253,6 @@
     
     // Initialize when document is ready
     $(document).ready(function() {
-        console.log('ClickCollectAdminEdit: Document ready, checking for pickup admin elements...');
-        console.log('ClickCollectAdminEdit: Found pickup admin elements:', $('.pickup-info-admin').length);
         ClickCollectAdminEdit.init();
     });
     

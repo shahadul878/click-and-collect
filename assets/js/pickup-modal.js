@@ -37,10 +37,12 @@
             var self = this;
 
             // Modal controls
-            $(document).on('click', '#select-pickup-point-btn, #change-pickup-point', function(e) {
+            $(document).on('click', '#select-pickup-point-btn', function(e) {
                 e.preventDefault();
                 self.openModal();
             });
+            
+            // Note: #change-pickup-point is handled by frontend.js changePickupPoint() function
 
             $(document).on('click', '.pickup-modal-close, .pickup-modal-overlay', function(e) {
                 e.preventDefault();
@@ -92,9 +94,7 @@
             // Branch selection
             $(document).on('click', '.click-collect-select-branch-btn', function(e) {
                 e.preventDefault();
-                console.log('Branch select button clicked');
                 var branchId = $(this).data('branch-id');
-                console.log('Branch ID from data attribute:', branchId);
                 self.selectBranch(branchId);
             });
 
@@ -220,19 +220,13 @@
          * Select branch
          */
         selectBranch: function(branchId) {
-            console.log('Selecting branch with ID:', branchId);
-            console.log('Available branches:', this.config.availableBranches);
-            
             this.config.selectedBranch = this.config.availableBranches.find(function(branch) {
                 return branch.id == branchId;
             });
             
             if (!this.config.selectedBranch) {
-                console.log('Branch not found with ID:', branchId);
                 return;
             }
-            
-            console.log('Selected branch:', this.config.selectedBranch);
             
             // Update selected branch info
             var branchInfo = '<h5>' + this.config.selectedBranch.name + '</h5>';

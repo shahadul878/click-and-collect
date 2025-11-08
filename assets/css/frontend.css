@@ -92,6 +92,194 @@
     justify-content: flex-end;
 }
 
+/* Pickup Point Selector Dropdown (for 3 or fewer branches) */
+.pickup-point-selector-dropdown {
+    margin: 20px 0;
+}
+
+.pickup-point-selector-dropdown label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.pickup-point-selector-dropdown select,
+.click-collect-branch-select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+}
+
+.pickup-point-selector-dropdown select:focus,
+.click-collect-branch-select:focus {
+    outline: none;
+    border-color: #007cba;
+    box-shadow: 0 0 0 3px rgba(0, 124, 186, 0.1);
+}
+
+.pickup-point-selector-dropdown select:hover,
+.click-collect-branch-select:hover {
+    border-color: #999;
+}
+
+.selected-pickup-info {
+    margin: 20px 0;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 4px solid #007cba;
+}
+
+.selected-pickup-info .pickup-info-content {
+    margin-bottom: 12px;
+}
+
+.selected-pickup-info .pickup-detail {
+    margin: 8px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.selected-pickup-info .pickup-detail strong {
+    color: #333;
+    font-weight: 600;
+}
+
+.click-collect-change-pickup-btn {
+    margin-top: 12px;
+    padding: 8px 16px;
+    font-size: 13px;
+    background: #007cba;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.click-collect-change-pickup-btn:hover {
+    background: #005a87;
+}
+
+/* Date/Time Selection for Dropdown */
+.pickup-datetime-selection {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.selected-branch-summary {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.selected-branch-summary h4 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.selected-branch-summary p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.date-time-selector {
+    margin-top: 15px;
+}
+
+.date-time-selector .date-selector {
+    margin-bottom: 20px;
+}
+
+.date-time-selector .date-selector label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.date-time-selector .date-selector input[type="date"] {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    transition: border-color 0.3s ease;
+}
+
+.date-time-selector .date-selector input[type="date"]:focus {
+    outline: none;
+    border-color: #007cba;
+}
+
+.timeslots-list-dropdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.timeslot-item-dropdown {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+
+.timeslot-item-dropdown.available:hover {
+    border-color: #007cba;
+    background: #f0f8ff;
+}
+
+.timeslot-item-dropdown.selected {
+    border-color: #007cba;
+    background: #007cba;
+    color: #fff;
+}
+
+.timeslot-item-dropdown.selected .timeslot-time,
+.timeslot-item-dropdown.selected .timeslot-status {
+    color: #fff;
+}
+
+.timeslot-item-dropdown.unavailable {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #f5f5f5;
+}
+
+.timeslot-item-dropdown .timeslot-time {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+    color: #333;
+}
+
+.timeslot-item-dropdown .timeslot-status {
+    font-size: 12px;
+    color: #666;
+}
+
 /* Step Styles */
 .click-collect-step {
     min-height: 300px;
@@ -709,6 +897,9 @@
     width: 100%;
     height: 100%;
     z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .pickup-modal-overlay {
@@ -723,13 +914,13 @@
 .pickup-modal-content {
     position: relative;
     background: #fff;
-    margin: 5% auto;
     width: 90%;
     max-width: 600px;
     border-radius: 8px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     max-height: 80vh;
     overflow-y: auto;
+    z-index: 1000000;
 }
 
 .pickup-modal-header {

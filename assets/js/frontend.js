@@ -16,7 +16,7 @@
         branches: [],
         
         init: function() {
-            this.modal = $('#click-collect-modal');
+            this.modal = $('#pickup-point-modal');
             this.bindEvents();
             this.checkPaymentMethod();
         },
@@ -26,10 +26,25 @@
             $(document.body).on('updated_checkout', this.onCheckoutUpdated.bind(this));
             $('input[name="payment_method"]').on('change', this.onPaymentMethodChange.bind(this));
             
+            // Select dropdown for 3 or fewer branches
+            $(document).on('change', '#pickup-branch-select', this.onBranchSelectChange.bind(this));
+            
             // Modal events
-            $('#select-pickup-point-btn').on('click', this.openModal.bind(this));
-            $('.click-collect-modal-close, #modal-cancel-btn').on('click', this.closeModal.bind(this));
-            $('.click-collect-modal-overlay').on('click', this.closeModal.bind(this));
+            $(document).on('click', '#select-pickup-point-btn', this.openModal.bind(this));
+            // Delegate from document to handle clicks on the button or its icon
+            $(document).on('click', '.click-collect-modal-close, .click-collect-modal-close *', (function(e){ 
+                e.preventDefault(); 
+                e.stopPropagation();
+                this.closeModal(); 
+            }).bind(this));
+            $(document).on('click', '#modal-cancel-btn', (function(e){ 
+                e.preventDefault(); 
+                this.closeModal(); 
+            }).bind(this));
+            $(document).on('click', '.pickup-modal-overlay', (function(e){ 
+                e.preventDefault(); 
+                this.closeModal(); 
+            }).bind(this));
             
             // Location step events
             $('#search-branches-btn').on('click', this.searchBranches.bind(this));
@@ -53,6 +68,7 @@
             
             // Change pickup button
             $('#change-pickup-btn').on('click', this.openModal.bind(this));
+            $(document).on('click', '#change-pickup-point', this.changePickupPoint.bind(this));
             
             // Keyboard navigation
             $(document).on('keydown', this.handleKeydown.bind(this));
@@ -75,6 +91,186 @@
             if (selectedPaymentMethod === 'cash_on_collection') {
                 this.selectClickCollectShipping();
             }
+        },
+        
+        onBranchSelectChange: function(e) {
+            var $select = $(e.currentTarget);
+            var branchId = $select.val();
+            var branchName = $select.find('option:selected').text();
+            var branchAddress = $select.find('option:selected').data('address');
+            
+            if (branchId) {
+                // Store the selected branch
+                this.selectedBranch = {
+                    id: branchId,
+                    name: branchName,
+                    address: branchAddress
+                };
+                
+                // Show date and time slot selection
+                this.showDateTimeSelection();
+            }
+        },
+        
+        showDateTimeSelection: function() {
+            var branch = this.selectedBranch;
+            
+            // Hide the dropdown
+            $('.pickup-point-selector-dropdown').hide();
+            
+            // Create date/time selection HTML
+            var html = '<div class="pickup-datetime-selection">';
+            html += '<div class="selected-branch-summary">';
+            html += '<h4>' + (clickCollect.strings.selectTimeSlot || 'Select Collection Time') + '</h4>';
+            html += '<p><strong>' + branch.name + '</strong><br>' + branch.address + '</p>';
+            html += '<button type="button" id="change-branch-dropdown" class="click-collect-button click-collect-back-btn click-collect-small">' + (clickCollect.strings.selectBranch || 'Change Branch') + '</button>';
+            html += '</div>';
+            
+            html += '<div class="date-time-selector">';
+            html += '<div class="date-selector">';
+            html += '<label for="pickup-date-dropdown">' + (clickCollect.strings.selectDate || 'Select Date') + ':</label>';
+            html += '<input type="date" id="pickup-date-dropdown" min="' + this.getToday() + '" max="' + this.getMaxDate() + '">';
+            html += '</div>';
+            
+            html += '<div class="timeslots-container">';
+            html += '<div id="timeslots-list-dropdown" class="timeslots-list-dropdown"></div>';
+            html += '<div id="timeslots-error-dropdown" class="click-collect-error" style="display: none;"></div>';
+            html += '</div>';
+            html += '</div>';
+            html += '</div>';
+            
+            // Insert the HTML
+            $('.click-collect-pickup-selection').append(html);
+            
+            // Bind events
+            $('#change-branch-dropdown').on('click', this.backToDropdownSelection.bind(this));
+            $('#pickup-date-dropdown').on('change', this.loadTimeSlotsDropdown.bind(this));
+            
+            // Auto-load today's timeslots
+            $('#pickup-date-dropdown').val(this.getToday()).trigger('change');
+        },
+        
+        getToday: function() {
+            var today = new Date();
+            return today.toISOString().split('T')[0];
+        },
+        
+        getMaxDate: function() {
+            var maxDate = new Date();
+            maxDate.setDate(maxDate.getDate() + 30);
+            return maxDate.toISOString().split('T')[0];
+        },
+        
+        loadTimeSlotsDropdown: function() {
+            var date = $('#pickup-date-dropdown').val();
+            
+            if (!date || !this.selectedBranch) {
+                return;
+            }
+            
+            var $container = $('#timeslots-list-dropdown');
+            $container.html('<div class="click-collect-loading">' + (clickCollect.strings.loading || 'Loading...') + '</div>');
+            $('#timeslots-error-dropdown').hide();
+            
+            $.ajax({
+                url: clickCollect.ajaxUrl,
+                type: 'POST',
+                data: {
+                    action: 'click_collect_get_timeslots',
+                    nonce: clickCollect.nonce,
+                    branch_id: this.selectedBranch.id,
+                    date: date
+                },
+                success: function(response) {
+                    if (response.success && response.data.timeslots) {
+                        ClickCollect.displayTimeSlotsDropdown(response.data.timeslots, date);
+                    } else {
+                        $container.empty();
+                        $('#timeslots-error-dropdown').html(response.data || (clickCollect.strings.noTimeSlotsAvailable || 'No timeslots available')).show();
+                    }
+                },
+                error: function() {
+                    $container.empty();
+                    $('#timeslots-error-dropdown').html(clickCollect.strings.error || 'Error loading timeslots').show();
+                }
+            });
+        },
+        
+        displayTimeSlotsDropdown: function(timeslots, date) {
+            var $container = $('#timeslots-list-dropdown');
+            $container.empty();
+            
+            if (!timeslots || timeslots.length === 0) {
+                $('#timeslots-error-dropdown').html(clickCollect.strings.noTimeSlotsAvailable || 'No timeslots available').show();
+                return;
+            }
+            
+            timeslots.forEach(function(timeslot) {
+                var isAvailable = timeslot.available;
+                var $timeslotItem = $('<div class="timeslot-item-dropdown ' + (isAvailable ? 'available' : 'unavailable') + '" data-start="' + timeslot.start + '" data-end="' + timeslot.end + '">' +
+                    '<div class="timeslot-time">' + timeslot.start_formatted + ' - ' + timeslot.end_formatted + '</div>' +
+                    '<div class="timeslot-status">' + (isAvailable ? timeslot.remaining + ' ' + (clickCollect.strings.available || 'Available') : (clickCollect.strings.fullyBooked || 'Fully Booked')) + '</div>' +
+                    '</div>');
+                
+                if (isAvailable) {
+                    $timeslotItem.on('click', function() {
+                        ClickCollect.selectTimeslotDropdown($(this), date);
+                    });
+                }
+                
+                $container.append($timeslotItem);
+            });
+        },
+        
+        selectTimeslotDropdown: function($timeslot, date) {
+            $('.timeslot-item-dropdown').removeClass('selected');
+            $timeslot.addClass('selected');
+            
+            this.selectedTimeslot = {
+                start: $timeslot.data('start'),
+                end: $timeslot.data('end'),
+                date: date,
+                start_formatted: $timeslot.find('.timeslot-time').text().split(' - ')[0],
+                end_formatted: $timeslot.find('.timeslot-time').text().split(' - ')[1]
+            };
+            
+            // Store in hidden fields
+            $('#pickup_branch_id_hidden').val(this.selectedBranch.id);
+            $('#pickup_timeslot').val(this.selectedTimeslot.start + '|' + this.selectedTimeslot.end);
+            
+            // Show confirmation
+            this.showDropdownConfirmation();
+        },
+        
+        showDropdownConfirmation: function() {
+            var branch = this.selectedBranch;
+            var timeslot = this.selectedTimeslot;
+            var formattedDate = new Date(timeslot.date).toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            var $infoContent = $('.pickup-info-content');
+            $infoContent.html(
+                '<div class="pickup-detail"><strong>' + (clickCollect.strings.branch || 'Branch') + ':</strong> ' + branch.name + '</div>' +
+                '<div class="pickup-detail"><strong>' + (clickCollect.strings.address || 'Address') + ':</strong> ' + branch.address + '</div>' +
+                '<div class="pickup-detail"><strong>' + (clickCollect.strings.collectionTime || 'Collection Time') + ':</strong> ' + formattedDate + '<br>' + 
+                timeslot.start_formatted + ' - ' + timeslot.end_formatted + '</div>'
+            );
+            
+            // Hide date/time selection and show confirmation
+            $('.pickup-datetime-selection').hide();
+            $('#selected-pickup-info').show();
+        },
+        
+        backToDropdownSelection: function() {
+            $('.pickup-datetime-selection').remove();
+            $('.pickup-point-selector-dropdown').show();
+            $('#pickup-branch-select').val('');
+            this.selectedBranch = null;
+            this.selectedTimeslot = null;
         },
         
         togglePickupSelection: function(show) {
@@ -105,20 +301,29 @@
             }
         },
         
-        openModal: function() {
-            this.modal.show();
+        openModal: function(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            this.modal = $('#pickup-point-modal');
+            if (this.modal.length === 0) {
+                return;
+            }
+            this.modal.css('display', 'flex');
             this.goToStep(1);
             this.clearSelection();
             $('body').addClass('click-collect-modal-open');
         },
         
         closeModal: function() {
-            this.modal.hide();
+            this.modal = $('#pickup-point-modal');
+            this.modal.css('display', 'none');
             $('body').removeClass('click-collect-modal-open');
         },
         
         goToStep: function(step) {
-            $('.click-collect-step').hide();
+            $('.pickup-step').hide();
             $('#step-' + this.getStepName(step)).show();
             this.currentStep = step;
             this.updateModalButtons();
@@ -520,6 +725,35 @@
                 if (e.keyCode === 27) {
                     this.closeModal();
                 }
+            }
+        },
+        
+        changePickupPoint: function(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            // Check if dropdown exists (3 or fewer branches) - check if it exists even if hidden
+            var hasDropdown = $('#pickup-branch-select').length > 0;
+            
+            if (hasDropdown) {
+                // Dropdown view: reset to dropdown selection
+                $('#selected-pickup-info').hide();
+                $('.pickup-datetime-selection').remove();
+                $('.pickup-point-selector-dropdown').show();
+                
+                // Clear the selections
+                $('#pickup-branch-select').val('');
+                $('#pickup_branch_id_hidden').val('');
+                $('#pickup_timeslot').val('');
+                
+                // Clear selected branch and timeslot
+                this.selectedBranch = null;
+                this.selectedTimeslot = null;
+            } else {
+                // Modal view: open the modal
+                this.openModal();
             }
         }
     };

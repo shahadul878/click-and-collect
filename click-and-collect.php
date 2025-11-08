@@ -3,7 +3,7 @@
  * Plugin Name: Click & Collect
  * Plugin URI: https://github.com/shahadul878/click-and-collect
  * Description: A comprehensive Click & Collect plugin with radius search and time-slot booking for WooCommerce.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: H M Shahadul Islam
  * Author URI: https://github.com/shahadul878
  * License: GPL v2 or later
@@ -26,7 +26,7 @@ if (!defined('ABSPATH')) {
 
 
 // Define plugin constants
-define('CLICK_COLLECT_VERSION', '1.0.1');
+define('CLICK_COLLECT_VERSION', '1.0.2');
 define('CLICK_COLLECT_PLUGIN_FILE', __FILE__);
 define('CLICK_COLLECT_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('CLICK_COLLECT_PLUGIN_URL', plugin_dir_url(__FILE__));

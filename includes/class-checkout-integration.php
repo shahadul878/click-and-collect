@@ -212,7 +212,9 @@ class ClickAndCollect_Checkout_Integration {
                 'pickupPointSelected' => __('Pickup point selected', 'click-and-collect'),
                 'noPickupPointSelected' => __('Please select a pickup point', 'click-and-collect'),
                 'loading' => __('Loading...', 'click-and-collect'),
-                'error' => __('An error occurred. Please try again.', 'click-and-collect')
+                'error' => __('An error occurred. Please try again.', 'click-and-collect'),
+                'branch' => __('Branch', 'click-and-collect'),
+                'address' => __('Address', 'click-and-collect')
             )
         ));
     }

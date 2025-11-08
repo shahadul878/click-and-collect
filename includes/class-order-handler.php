@@ -52,6 +52,10 @@ class ClickAndCollect_Order_Handler {
         
         // Fallback enqueue for admin pages
         add_action('admin_footer', array($this, 'fallback_enqueue_admin_scripts'));
+        
+        // Save pickup details when order is updated in admin
+        add_action('woocommerce_process_shop_order_meta', array($this, 'save_pickup_details_on_order_update'), 10, 2);
+        add_action('woocommerce_update_order', array($this, 'save_pickup_details_on_order_update_hpos'), 10, 1);
     }
 
     /**
@@ -957,7 +961,7 @@ class ClickAndCollect_Order_Handler {
             'click-collect-admin-edit',
             CLICK_COLLECT_PLUGIN_URL . 'assets/js/admin-pickup-edit.js',
             array('jquery'),
-            '1.0.0',
+            CLICK_COLLECT_VERSION,
             true
         );
         
@@ -978,8 +982,80 @@ class ClickAndCollect_Order_Handler {
             'click-collect-admin-edit',
             CLICK_COLLECT_PLUGIN_URL . 'assets/css/admin-pickup-edit.css',
             array(),
-            '1.0.0'
+            CLICK_COLLECT_VERSION
         );
+    }
+    
+    /**
+     * Save pickup details when order is updated (Traditional)
+     */
+    public function save_pickup_details_on_order_update($order_id, $post) {
+        if (!isset($_POST['pickup_branch_name'])) {
+            return;
+        }
+        
+        $order = wc_get_order($order_id);
+        if (!$order) {
+            return;
+        }
+        
+        $this->process_pickup_details_save($order);
+    }
+    
+    /**
+     * Save pickup details when order is updated (HPOS)
+     */
+    public function save_pickup_details_on_order_update_hpos($order_id) {
+        if (!isset($_POST['pickup_branch_name'])) {
+            return;
+        }
+        
+        $order = wc_get_order($order_id);
+        if (!$order) {
+            return;
+        }
+        
+        $this->process_pickup_details_save($order);
+    }
+    
+    /**
+     * Process and save pickup details
+     */
+    private function process_pickup_details_save($order) {
+        // Sanitize and save pickup details
+        $pickup_branch_name = sanitize_text_field($_POST['pickup_branch_name'] ?? '');
+        $pickup_branch_address = sanitize_textarea_field($_POST['pickup_branch_address'] ?? '');
+        $pickup_branch_phone = sanitize_text_field($_POST['pickup_branch_phone'] ?? '');
+        $pickup_date = sanitize_text_field($_POST['pickup_date'] ?? '');
+        $pickup_time_start = sanitize_text_field($_POST['pickup_time_start'] ?? '');
+        $pickup_time_end = sanitize_text_field($_POST['pickup_time_end'] ?? '');
+        $pickup_customer_notes = sanitize_textarea_field($_POST['pickup_customer_notes'] ?? '');
+        $pickup_admin_notes = sanitize_textarea_field($_POST['pickup_admin_notes'] ?? '');
+        
+        // Update order meta
+        if ($pickup_branch_name) {
+            $order->update_meta_data('_pickup_branch_name', $pickup_branch_name);
+        }
+        if ($pickup_branch_address) {
+            $order->update_meta_data('_pickup_branch_address', $pickup_branch_address);
+        }
+        if ($pickup_branch_phone) {
+            $order->update_meta_data('_pickup_branch_phone', $pickup_branch_phone);
+        }
+        if ($pickup_customer_notes !== '') {
+            $order->update_meta_data('_pickup_customer_notes', $pickup_customer_notes);
+        }
+        if ($pickup_admin_notes !== '') {
+            $order->update_meta_data('_pickup_admin_notes', $pickup_admin_notes);
+        }
+        
+        // Update timeslot
+        if ($pickup_date && $pickup_time_start && $pickup_time_end) {
+            $timeslot = $pickup_date . '|' . $pickup_time_start . '|' . $pickup_time_end;
+            $order->update_meta_data('_pickup_timeslot', $timeslot);
+        }
+        
+        $order->save();
     }
     
     /**

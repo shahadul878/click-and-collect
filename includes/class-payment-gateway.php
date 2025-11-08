@@ -184,14 +184,57 @@ class ClickAndCollect_Cash_On_Collection_Gateway extends WC_Payment_Gateway {
             return;
         }
         
+        // Get all active branches
+        $branches = get_posts(array(
+            'post_type' => 'click_collect_branch',
+            'post_status' => 'publish',
+            'numberposts' => -1,
+            'orderby' => 'title',
+            'order' => 'ASC',
+            'meta_query' => array(
+                array(
+                    'key' => '_branch_status',
+                    'value' => 'active',
+                    'compare' => '='
+                )
+            )
+        ));
+        
+        $branch_count = count($branches);
+        
         echo '<div class="click-collect-pickup-selection">';
         
-        // Pickup Point Selection Button
-        echo '<div class="pickup-point-selector">';
-        echo '<button type="button" id="select-pickup-point-btn" class="click-collect-button click-collect-pickup-selection-btn">';
-        echo __('Select Pickup Point', 'click-and-collect');
-        echo '</button>';
-        echo '</div>';
+        // If 3 or fewer branches, show select dropdown
+        if ($branch_count <= 3 && $branch_count > 0) {
+            echo '<div class="pickup-point-selector-dropdown">';
+            echo '<label for="pickup-branch-select">' . __('Select Pickup Point:', 'click-and-collect') . '</label>';
+            echo '<select id="pickup-branch-select" name="pickup_branch_id" class="click-collect-branch-select" required>';
+            echo '<option value="">' . __('Choose a pickup point...', 'click-and-collect') . '</option>';
+            
+            foreach ($branches as $branch) {
+                $branch_id = $branch->ID;
+                $branch_name = get_the_title($branch_id);
+                $address = get_post_meta($branch_id, '_branch_address', true);
+                $city = get_post_meta($branch_id, '_branch_city', true);
+                $postcode = get_post_meta($branch_id, '_branch_postcode', true);
+                
+                $full_address = trim($address . ', ' . $city . ' ' . $postcode);
+                
+                echo '<option value="' . esc_attr($branch_id) . '" data-address="' . esc_attr($full_address) . '">';
+                echo esc_html($branch_name) . ' - ' . esc_html($full_address);
+                echo '</option>';
+            }
+            
+            echo '</select>';
+            echo '</div>';
+        } else {
+            // If more than 3 branches, show modal button
+            echo '<div class="pickup-point-selector">';
+            echo '<button type="button" id="select-pickup-point-btn" class="click-collect-button click-collect-pickup-selection-btn">';
+            echo __('Select Pickup Point', 'click-and-collect');
+            echo '</button>';
+            echo '</div>';
+        }
         
         // Selected pickup info display
         echo '<div id="selected-pickup-info" class="selected-pickup-info" style="display: none;">';
@@ -202,12 +245,13 @@ class ClickAndCollect_Cash_On_Collection_Gateway extends WC_Payment_Gateway {
         echo '</div>';
         
         // Hidden fields to store selection
-        echo '<input type="hidden" name="pickup_branch_id" id="pickup_branch_id" value="">';
+        echo '<input type="hidden" name="pickup_branch_id_hidden" id="pickup_branch_id_hidden" value="">';
         echo '<input type="hidden" name="pickup_timeslot" id="pickup_timeslot" value="">';
         
         echo '</div>';
         
-        // Add modal HTML
+        // Always add modal HTML for testing (temporarily)
+        // TODO: Change back to: if ($branch_count > 3)
         $this->add_pickup_modal();
     }
     
@@ -222,7 +266,7 @@ class ClickAndCollect_Cash_On_Collection_Gateway extends WC_Payment_Gateway {
             <div class="pickup-modal-content">
                 <div class="pickup-modal-header">
                     <h3><?php _e('Select Pickup Point', 'click-and-collect'); ?></h3>
-                    <button type="button" class="click-collect-modal-close">&times;</button>
+                    <button type="button"  class="click-collect-modal-close">&times;</button>
                 </div>
                 
                 <div class="pickup-modal-body">
